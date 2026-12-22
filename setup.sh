@@ -68,51 +68,79 @@ echo "Moving into flashthemes-linux directory..."
 cd flashthemes-linux
 echo "Pulling Git LFS (Large File Storage) files (includes Chromium binaries)"
 git lfs pull
-echo "Creating app launcher entries..."
+
 # Determine paths
 REPO_DIR="$(pwd)"
 APPLICATIONS_DIR="$HOME/.local/share/applications"
 ICON_PATH="$REPO_DIR/data/more/ft_icon.jpg"
-BASH_PATH="$(command -v bash)"
 
 # Create applications directory
 mkdir -p "$APPLICATIONS_DIR"
 
+# Escape strings for Desktop Entry files
+desktop_escape() {
+    local value="$1"
+    value="${value//\\/\\\\}"
+    value="${value//\$/\\$}"
+    value="${value//\`/\\\`}"
+    value="${value//\"/\\\"}"
+    printf '%s' "$value"
+}
+
 # Create launcher entries
 create_launcher() {
-    NAME="$1"
-    FILE="$2"
-    ID="$3"
+    local NAME="$1"
+    local FILE="$2"
+    local ID="$3"
+
+    local SCRIPT_PATH="$REPO_DIR/$FILE"
+
+    if [ ! -f "$SCRIPT_PATH" ]; then
+        echo "Warning: $SCRIPT_PATH does not exist. Skipping launcher."
+        return
+    fi
+
+    local ESCAPED_NAME
+    local ESCAPED_SCRIPT
+    local ESCAPED_DIR
+    local ESCAPED_ICON
+
+    ESCAPED_NAME="$(desktop_escape "$NAME")"
+    ESCAPED_SCRIPT="$(desktop_escape "$SCRIPT_PATH")"
+    ESCAPED_DIR="$(desktop_escape "$REPO_DIR")"
+    ESCAPED_ICON="$(desktop_escape "$ICON_PATH")"
 
     cat > "$APPLICATIONS_DIR/$ID.desktop" <<EOF
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=$NAME
+Name=$ESCAPED_NAME
 Comment=Launch FlashThemes
-Exec=$BASH_PATH "$REPO_DIR/$FILE"
-Path=$REPO_DIR
-Icon=$ICON_PATH
-Terminal=true
+Exec=/usr/bin/bash "$ESCAPED_SCRIPT"
+Path=$ESCAPED_DIR
+Icon=$ESCAPED_ICON
+Terminal=false
 Categories=AudioVideo;
-StartupNotify=false
+StartupNotify=true
 EOF
+
+    chmod 755 "$APPLICATIONS_DIR/$ID.desktop"
+
+    echo "Created launcher: $ID.desktop"
 }
 
+# Create all four launchers
 create_launcher "FlashThemes (chv75)" \
     "start_v75.sh" "flashthemes-v75"
 
 create_launcher "FlashThemes (chv75) (App Mode)" \
     "start_v75-app.sh" "flashthemes-v75-app"
 
-create_launcher "FlashThemes (chv75)" \
+create_launcher "FlashThemes (chv87)" \
     "start_v87.sh" "flashthemes-v87"
 
-create_launcher "FlashThemes (chv75) (App Mode)" \
+create_launcher "FlashThemes (chv87) (App Mode)" \
     "start_v87-app.sh" "flashthemes-v87-app"
-
-# Make launchers executable
-chmod +x "$APPLICATIONS_DIR"/flashthemes-*.desktop
 
 # Refresh desktop application database if available
 if command -v update-desktop-database >/dev/null 2>&1; then

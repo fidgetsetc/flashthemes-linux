@@ -9,6 +9,7 @@ FlashThemes is a free-to-use revival of old GoAnimate, mainly using Flash. You h
 ## How to begin
 - Open a terminal
 - Install curl and bash via a package manager if not already installed
+- If on ChromeOS, you'll need to run `sudo apt install libnss3 libxss1`
 - Run `curl -fsSL https://cdn.jsdelivr.net/gh/fidgetsetc/flashthemes-linux/setup.sh | bash`
 - Check output!
 ## What's the difference between v75 and v87?

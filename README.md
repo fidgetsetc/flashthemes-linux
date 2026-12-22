@@ -8,15 +8,12 @@ FlashThemes is a free-to-use revival of old GoAnimate, mainly using Flash. You h
 ### We are NOT affiliated with the FlashThemes project. This is a fan-made project, and not official. I haven't infected my OWN repo, but still take caution.
 ## How to begin
 - Open a terminal
-- Install the following dependencies with your package manager: `git git-lfs`
-- Run `git lfs install`
-- Run `git clone https://github.com/fidgetsetc/flashthemes-linux`
-- Run `cd flashthemes-linux`
-- Run either of the scripts (example: `./start_v75-app.sh
-- Check your terminal for instructions!
+- Install curl and bash via a package manager if not already installed
+- Run `curl -fsSL https://cdn.jsdelivr.net/gh/fidgetsetc/flashthemes-linux/setup.sh | bash`
+- Check output!
 ## What's the difference between v75 and v87?
 v75 supports Flash entirely, you have to enable Flash manually, but it needs much less effort. It should work, and is the recommended one.
-v87 is newer, but Flash support is messy.
+v87 is newer, but Flash support is messy, and you still need to enable Flash manually.
 ## Which version should I pick?
 For the least effort, pick v75. It's the better one to choose. v87 was the version used for internal testing, but is not recommended. v87 is there if you absolutely need a newer browser for whatever reason, but v75 does the job better. v87 doesn't need that much effort but overall just isn't ideal.
 ## What is the app variant?
